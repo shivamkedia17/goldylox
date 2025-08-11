@@ -7,7 +7,7 @@
 *.dylib
 main
 goldylox
-
+!cmd/goldylox
 
 # Build artifacts
 # Ignore directories created by 'go build' or 'go install'.
