@@ -1,0 +1,6 @@
+{
+    "context": "Workspace",
+    "bindings": {
+        "cmd-shift-i": ["task::Spawn", { "task_name": "Build Lox" }]
+    }
+}

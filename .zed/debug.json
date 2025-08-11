@@ -1,0 +1,17 @@
+// Project-local debug tasks
+//
+// For more documentation on how to configure debug tasks,
+// see: https://zed.dev/docs/debugger
+[
+    {
+        "adapter": "Delve",
+        "label": "Debug Lox using File",
+        "request": "launch",
+        "mode": "exec",
+        "program": "${ZED_WORKTREE_ROOT}/goldylox",
+        "cwd": "${ZED_WORKTREE_ROOT}",
+        "args": ["test.txt"],
+        "buildFlags": [],
+        "env": {}
+    }
+]
