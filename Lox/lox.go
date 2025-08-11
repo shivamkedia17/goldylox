@@ -2,7 +2,6 @@ package lox
 
 import (
 	"bufio"
-	"fmt"
 	"log"
 	"os"
 	reporter "shivamkedia17/golox/Lox/Reporter"
@@ -57,8 +56,9 @@ func (l *Lox) run(source string) {
 	scanner := scanner.NewScanner(source, l.Reporter)
 
 	// tokenize the source
-	tokens := scanner.ScanTokens()
+	// tokens := scanner.ScanTokens()
+	_ = scanner.ScanTokens()
 
 	// print tokens
-	fmt.Println(tokens)
+	// fmt.Println(tokens)
 }

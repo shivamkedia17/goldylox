@@ -1,6 +1,8 @@
 package scanner
 
 import (
+	"fmt"
+	"log"
 	reporter "shivamkedia17/golox/Lox/Reporter"
 	"unicode"
 )
@@ -30,6 +32,7 @@ func (s *Scanner) ScanTokens() []Token {
 	for !s.isAtEnd() {
 		// Scan the next token and add it
 		if token := s.scanToken(); token != nil {
+			log.Println(*token)
 			s.addToken(*token)
 		}
 	}
@@ -73,7 +76,7 @@ func (s *Scanner) scanToken() *Token {
 		s.start = s.current
 		return s.createTokenByType(NUMBER, lexeme)
 
-	// for identifiers / reserved words
+	// for identifiers/reserved words
 	case unicode.IsLetter(nextChar):
 
 		// scan until the end of the current Word
@@ -163,6 +166,7 @@ func (s *Scanner) scanToken() *Token {
 		// by now only single character lexemes should remain
 		default:
 			s.start = s.current
+			fmt.Println(nextTokenType)
 			return s.createTokenByType(nextTokenType, nil)
 		}
 

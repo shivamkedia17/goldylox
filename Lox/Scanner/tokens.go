@@ -146,5 +146,15 @@ func NewToken(tokenType tokenType, lexeme string, literal any, line uint) Token 
 }
 
 func (token Token) String() string {
-	return fmt.Sprintf("%v %v %v", token.tokenType, token.lexeme, token.literal)
+	lexeme := token.lexeme
+	if token.lexeme == "" {
+		lexeme = `""`
+	}
+
+	switch t := token.literal.(type) {
+	case string, float64:
+		return fmt.Sprintf("%v %v %v", token.tokenType, lexeme, token.literal)
+	default:
+		return fmt.Sprintf("%v %v %T", token.tokenType, lexeme, t)
+	}
 }

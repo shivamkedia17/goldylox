@@ -1,14 +1,14 @@
 package main
 
 import (
-	"log"
+	"fmt"
 	"os"
 	lox "shivamkedia17/golox/Lox"
 )
 
 func main() {
 	if len(os.Args) > 2 {
-		log.Fatalf("Usage: %s [script]\n", os.Args[0])
+		fmt.Fprintf(os.Stderr, "Usage: %s [script]\n", os.Args[0])
 		os.Exit(64)
 	} else if len(os.Args) == 2 {
 		filename := os.Args[1]

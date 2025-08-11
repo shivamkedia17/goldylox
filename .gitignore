@@ -5,6 +5,8 @@
 *.dll
 *.so
 *.dylib
+main
+
 
 # Build artifacts
 # Ignore directories created by 'go build' or 'go install'.
