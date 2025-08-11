@@ -155,6 +155,8 @@ func (s *Scanner) scanToken() *Token {
 				}
 				nextCharacter = s.lookahead()
 			}
+
+			s.advanceCurrent() // the moment we hit the closing quote, we have a string
 			// assume the string is now over and closed
 
 			lexeme := s.getLexeme()
