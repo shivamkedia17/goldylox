@@ -1,7 +1,6 @@
 package scanner
 
 import (
-	"fmt"
 	"log"
 	reporter "shivamkedia17/golox/Lox/Reporter"
 	"unicode"
@@ -90,7 +89,7 @@ func (s *Scanner) scanToken() *Token {
 		s.start = s.current
 
 		if lexemeTokenType != UNRECOGNIZED {
-			return s.createTokenByType(lexemeTokenType, lexeme)
+			return s.createTokenByType(lexemeTokenType, nil)
 		} else {
 			return s.createTokenByType(IDENTIFIER, lexeme)
 		}
@@ -168,7 +167,7 @@ func (s *Scanner) scanToken() *Token {
 		// by now only single character lexemes should remain
 		default:
 			s.start = s.current
-			fmt.Println(nextTokenType)
+			// fmt.Println(nextTokenType)
 			return s.createTokenByType(nextTokenType, nil)
 		}
 
@@ -212,8 +211,4 @@ func (s *Scanner) createTokenByType(t tokenType, literal any) *Token {
 
 func (s *Scanner) addToken(token Token) {
 	s.Tokens = append(s.Tokens, token)
-}
-
-func (s *Scanner) checkString() {
-
 }
