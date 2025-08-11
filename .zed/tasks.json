@@ -18,7 +18,7 @@
         // * `always` — always show the task's pane, and focus the corresponding tab in it (default)
         // * `no_focus` — always show the task's pane, add the task's tab in it, but don't focus it
         // * `never` — do not alter focus, but still add/reuse the task's tab in its pane
-        "reveal": "always",
+        "reveal": "no_focus",
         // Where to place the task's terminal item after starting the task:
         // * `dock` — in the terminal dock, "regular" terminal items' place (default)
         // * `center` — in the central pane group, "main" editor area
@@ -27,7 +27,7 @@
         // * `never` — Do nothing when the command finishes (default)
         // * `always` — always hide the terminal tab, hide the pane also if it was the last tab in it
         // * `on_success` — hide the terminal tab on task success only, otherwise behaves similar to `always`
-        "hide": "never",
+        "hide": "on_success",
         // Which shell to use when running a task inside the terminal.
         // May take 3 values:
         // 1. (default) Use the system's default terminal configuration in /etc/passwd
@@ -45,6 +45,18 @@
         //     }
         "shell": "system",
         // Represents the tags for inline runnable indicators, or spawning multiple tasks at once.
-        "tags": ["build lox"]
+        "tags": ["build-lox"]
+    },
+    {
+        "label": "Run Lox with File",
+        "command": "./goldylox",
+        "args": ["test.txt"],
+        "use_new_terminal": false,
+        "allow_concurrent_runs": false,
+        "reveal": "no_focus",
+        "reveal_target": "dock",
+        "hide": "never",
+        "shell": "system",
+        "tags": ["run-lox"]
     }
 ]
