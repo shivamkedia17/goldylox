@@ -111,7 +111,7 @@ func (s *Scanner) scanToken() *Token {
 
 			if lookahead == '/' {
 				s.advanceCurrent()
-				for !s.isAtEnd() && s.lookahead() == '\n' {
+				for !s.isAtEnd() && s.lookahead() != '\n' {
 					s.advanceCurrent()
 				}
 				s.start = s.current
