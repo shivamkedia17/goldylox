@@ -2,12 +2,13 @@ package scanner
 
 import "fmt"
 
-type tokenType uint8
+type TokenType uint8
 
 const (
-	UNRECOGNIZED tokenType = iota
+	UNRECOGNIZED TokenType = iota
 	TRUE
 	FALSE
+	NIL
 	//
 	AND
 	OR
@@ -57,9 +58,10 @@ const (
 	EOF
 )
 
-var reservedWords map[string]tokenType = map[string]tokenType{
+var reservedWords map[string]TokenType = map[string]TokenType{
 	"true":   TRUE,
 	"false":  FALSE,
+	"nil":    NIL,
 	"and":    AND,
 	"or":     OR,
 	"if":     IF,
@@ -76,10 +78,11 @@ var reservedWords map[string]tokenType = map[string]tokenType{
 	"super":  SUPER,
 }
 
-var stringTokenType map[string]tokenType = make(map[string]tokenType)
-var tokenTypeString map[tokenType]string = map[tokenType]string{
+var stringTokenType map[string]TokenType = make(map[string]TokenType)
+var tokenTypeString map[TokenType]string = map[TokenType]string{
 	TRUE:          "true",
 	FALSE:         "false",
+	NIL:           "nil",
 	AND:           "and",
 	OR:            "or",
 	IF:            "if",
@@ -125,24 +128,32 @@ func init() {
 	}
 }
 
-func (t tokenType) String() string {
+func (t TokenType) String() string {
 	return tokenTypeString[t]
 }
 
 type Token struct {
-	tokenType tokenType
+	tokenType TokenType
 	lexeme    string
 	literal   any
 	line      uint
 }
 
-func NewToken(tokenType tokenType, lexeme string, literal any, line uint) Token {
+func NewToken(tokenType TokenType, lexeme string, literal any, line uint) Token {
 	return Token{
 		tokenType: tokenType,
 		lexeme:    lexeme,
 		literal:   literal,
 		line:      line,
 	}
+}
+
+func (token Token) GetType() TokenType {
+	return token.tokenType
+}
+
+func (token Token) GetLiteral() any {
+	return token.literal
 }
 
 func (token Token) String() string {

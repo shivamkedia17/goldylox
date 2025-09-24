@@ -203,7 +203,7 @@ func (s *Scanner) getLexeme() string {
 	return lexeme
 }
 
-func (s *Scanner) createTokenByType(t tokenType, literal any) *Token {
+func (s *Scanner) createTokenByType(t TokenType, literal any) *Token {
 	lexeme := s.getLexeme()
 	token := NewToken(t, lexeme, literal, s.line)
 	return &token
